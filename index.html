@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skyline Weather | Live Weather Dashboard</title>
+    <meta
+      name="description"
+      content="Search any city to view real-time weather conditions and a 5-day forecast powered by the Open-Meteo API."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" id="top">
+          <span class="brand-mark" aria-hidden="true">SW</span>
+          <span class="brand-name">Skyline Weather</span>
+        </a>
+        <p class="header-meta">Live Open-Meteo Forecast</p>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="search-panel" aria-labelledby="dashboard-title">
+        <div class="search-header">
+          <h1 id="dashboard-title">Live Weather Dashboard</h1>
+          <p class="search-subtitle">
+            Search any city for current conditions and a 5-day temperature forecast.
+          </p>
+        </div>
+
+        <form id="weather-form" class="search-form" novalidate>
+          <div class="input-group">
+            <label for="city-input" class="input-label">City name</label>
+            <div class="input-row">
+              <input
+                type="search"
+                id="city-input"
+                name="city"
+                class="city-input"
+                placeholder="e.g. Pune, London, Tokyo"
+                autocomplete="off"
+                aria-describedby="input-hint status"
+              />
+              <button type="submit" id="search-btn" class="search-btn">
+                Get Weather
+              </button>
+            </div>
+            <p id="input-hint" class="input-hint">
+              Enter at least 2 characters, then press Enter or click Get Weather.
+            </p>
+          </div>
+        </form>
+
+        <div class="quick-cities" aria-label="Quick city examples">
+          <span class="quick-label">Try:</span>
+          <button type="button" class="quick-btn" data-city="Pune">Pune</button>
+          <button type="button" class="quick-btn" data-city="London">London</button>
+          <button type="button" class="quick-btn" data-city="Tokyo">Tokyo</button>
+        </div>
+
+        <div
+          id="status"
+          class="status-banner status-banner--idle"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <section
+        id="current-weather"
+        class="current-weather"
+        aria-label="Current weather conditions"
+        hidden
+      ></section>
+
+      <section
+        id="forecast-section"
+        class="forecast-section"
+        aria-labelledby="forecast-heading"
+        hidden
+      >
+        <h2 id="forecast-heading" class="section-heading">5-Day Forecast</h2>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+
+      <section id="empty-state" class="empty-state" aria-label="Getting started">
+        <h2>No city loaded yet</h2>
+        <p>
+          Type a city name above or select a sample city to view live temperature, wind speed, humidity, and a 5-day outlook.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Weather data provided by Open-Meteo Geocoding and Forecast APIs.</p>
+      </div>
+    </footer>
+
+    <!-- Emoji-free inline SVG weather icon templates cloned by script.js -->
+    <template id="icon-sun">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+    </template>
+
+    <template id="icon-partly-cloudy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41"></path>
+        <path d="M15.95 10A4 4 0 0 0 9.1 7.65"></path>
+        <path d="M17.5 19H7a4 4 0 0 1-.4-7.98 5.5 5.5 0 0 1 10.65 1.38A3.5 3.5 0 0 1 17.5 19Z"></path>
+      </svg>
+    </template>
+
+    <template id="icon-cloud">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17.5 19H7a4.5 4.5 0 0 1-.45-8.98A6 6 0 0 1 18.2 11.4 3.8 3.8 0 0 1 17.5 19Z"></path>
+      </svg>
+    </template>
+
+    <template id="icon-fog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 14h16M4 18h12M6 10h12a4 4 0 0 0-7.5-1.9A3.5 3.5 0 0 0 6 10Z"></path>
+      </svg>
+    </template>
+
+    <template id="icon-rain">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17.5 15H7a4.5 4.5 0 0 1-.45-8.98A6 6 0 0 1 18.2 7.4 3.8 3.8 0 0 1 17.5 15Z"></path>
+        <path d="M8 19l-1 3M13 19l-1 3M18 19l-1 3"></path>
+      </svg>
+    </template>
+
+    <template id="icon-snow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17.5 15H7a4.5 4.5 0 0 1-.45-8.98A6 6 0 0 1 18.2 7.4 3.8 3.8 0 0 1 17.5 15Z"></path>
+        <circle cx="8" cy="19.5" r="0.8" fill="currentColor"></circle>
+        <circle cx="12.5" cy="20.5" r="0.8" fill="currentColor"></circle>
+        <circle cx="17" cy="19.5" r="0.8" fill="currentColor"></circle>
+      </svg>
+    </template>
+
+    <template id="icon-storm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17.5 15H7a4.5 4.5 0 0 1-.45-8.98A6 6 0 0 1 18.2 7.4 3.8 3.8 0 0 1 17.5 15Z"></path>
+        <path d="M13 15l-2.5 4h3L11.5 22"></path>
+      </svg>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
